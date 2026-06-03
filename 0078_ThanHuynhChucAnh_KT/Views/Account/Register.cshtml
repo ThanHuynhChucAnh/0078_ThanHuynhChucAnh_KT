@@ -1,0 +1,49 @@
+@model _0078_ThanHuynhChucAnh_KT.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="container mt-4" style="max-width: 420px;">
+    <div class="card shadow-sm border rounded-2 p-3">
+        <h4 class="text-primary fw-bold text-center mb-3 text-uppercase">Đăng ký tài khoản</h4>
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Username" class="form-label small fw-bold mb-1">Tên tài khoản</label>
+                <input asp-for="Username" class="form-control form-control-sm" placeholder="Nhập tên tài khoản..." />
+                <span asp-validation-for="Username" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Email" class="form-label small fw-bold mb-1">Địa chỉ Email</label>
+                <input asp-for="Email" class="form-control form-control-sm" placeholder="example@gmail.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Password" class="form-label small fw-bold mb-1">Mật khẩu</label>
+                <input asp-for="Password" class="form-control form-control-sm" placeholder="Tối thiểu 6 ký tự" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ConfirmPassword" class="form-label small fw-bold mb-1">Xác nhận mật khẩu</label>
+                <input asp-for="ConfirmPassword" class="form-control form-control-sm" placeholder="Nhập lại mật khẩu..." />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid gap-2 border-top pt-2">
+                <button type="submit" class="btn btn-primary btn-sm fw-bold">Đăng ký ngay</button>
+                <a asp-controller="Course" asp-action="Index" class="btn btn-light btn-sm border">Hủy bỏ</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

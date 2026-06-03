@@ -1,0 +1,34 @@
+﻿@model _0078_ThanHuynhChucAnh_KT.Models.CoursesListViewModel
+
+@{
+    ViewData["Title"] = "Danh sách học phần";
+}
+
+<h2 class="mb-4">Danh sách học phần</h2>
+
+<div class="row">
+    @foreach (var course in Model.Courses)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="@course.Image" class="card-img-top" style="height:180px; object-fit:cover;" />
+                <div class="card-body">
+                    <h5 class="card-title">@course.Name</h5>
+                    <p class="card-text">Tín chỉ: <strong>@course.Credits</strong></p>
+                    <p class="card-text">Giảng viên: <strong>@course.Lecturer</strong></p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav>
+    <ul class="pagination">
+        @for (int p = 1; p <= Model.TotalPages; p++)
+        {
+            <li class="page-item @(p == Model.CurrentPage ? "active" : "")">
+                <a class="page-link" href="@Url.Action("Index", "Home", new { page = p })">@p</a>
+            </li>
+        }
+    </ul>
+</nav>
